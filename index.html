@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S.A.M Kids - Learn Anything!</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f0f7ff;color:#24334d}
+header{background:#635bdb;color:white;padding:25px;text-align:center}
+header h1{font-size:36px;margin:5px}
+header p{margin:8px}
+main{max-width:850px;margin:35px auto;padding:20px;text-align:center}
+.search{display:flex;gap:8px;margin:25px auto;max-width:650px}
+input{flex:1;min-width:0;padding:17px;border:2px solid #c9d5f0;border-radius:12px;font-size:16px}
+button{background:#635bdb;color:white;border:0;border-radius:12px;padding:15px 20px;font-size:16px;cursor:pointer}
+button:hover{background:#443bb2}
+.topics{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:25px}
+.topic{background:white;padding:18px;border-radius:15px;box-shadow:0 3px 12px #dce5f3;cursor:pointer;font-size:17px}
+#answer{background:white;text-align:left;padding:25px;border-radius:15px;margin-top:25px;line-height:1.7;white-space:pre-wrap}
+footer{text-align:center;padding:25px;color:#667}
+</style>
+</head>
+<body>
+<header>
+<h1>🌈 S.A.M Kids</h1>
+<p>Explore. Discover. Learn Anything!</p>
+</header>
+<main>
+<h2>What would you like to learn today? 🚀</h2>
+<p>Ask a question and start your learning adventure!</p>
+<div class="search">
+<input id="question" placeholder="Ask me anything...">
+<button onclick="learn()">Search 🔍</button>
+</div>
+<h3>Choose a learning adventure</h3>
+<div class="topics">
+<div class="topic" onclick="ask('Teach me about animals')">🦁 Animals</div>
+<div class="topic" onclick="ask('Teach me mathematics')">🔢 Maths</div>
+<div class="topic" onclick="ask('Teach me about space')">🚀 Space</div>
+<div class="topic" onclick="ask('Teach me science')">🔬 Science</div>
+<div class="topic" onclick="ask('Teach me about the alphabet')">🔤 Alphabet</div>
+<div class="topic" onclick="ask('Teach me about nature')">🌳 Nature</div>
+</div>
+<div id="answer">
+<h3>👋 Hello, Young Explorer!</h3>
+Your learning adventure starts here. Choose a topic or type a question above!
+</div>
+</main>
+<footer>© 2026 S.A.M Kids | Making Learning Fun! 💜</footer>
+<script>
+function ask(q){
+document.getElementById('question').value=q;
+learn();
+}
+function learn(){
+const q=document.getElementById('question').value.trim();
+if(!q){alert('Please type a question first!');return;}
+document.getElementById('answer').innerHTML=
+'<h3>🌟 Great Question!</h3><p>You asked: '+q.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</p><p>Our AI learning engine will be connected here next. Keep exploring!</p>';
+}
+</script>
+</body>
+</html>
