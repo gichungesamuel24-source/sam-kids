@@ -518,5 +518,119 @@ buildLessons();
 loadQuestion();
 newGame();
 </script>
+<section id="sam-video-classroom" style="padding:30px 15px;background:#f5efff;border-radius:18px;margin:25px auto;max-width:1100px;font-family:Arial,sans-serif;">
+  <h2 style="color:#5725a8;text-align:center;">🎓 S.A.M Kids Video Classroom</h2>
+  <p style="text-align:center;color:#555;">Learn from real teachers and animated teachers!</p>
+
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0;">
+    <button onclick="samChooseTeacher('human')" style="padding:12px 20px;background:#6c35bd;color:white;border:0;border-radius:10px;cursor:pointer;">👩‍🏫 Real Human Teachers</button>
+    <button onclick="samChooseTeacher('animated')" style="padding:12px 20px;background:#ed65a5;color:white;border:0;border-radius:10px;cursor:pointer;">🤖 Animated Teachers</button>
+  </div>
+
+  <div style="max-width:750px;margin:auto;">
+    <label for="samSubject"><b>Choose a subject:</b></label>
+    <select id="samSubject" onchange="samLoadLessons()" style="width:100%;padding:12px;margin:10px 0;border-radius:8px;">
+      <option value="Maths">Mathematics</option>
+      <option value="Science">Science</option>
+      <option value="English">English</option>
+      <option value="Animals">Animals</option>
+      <option value="Space">Space</option>
+      <option value="Nature">Nature</option>
+    </select>
+
+    <label for="samLesson"><b>Choose a lesson:</b></label>
+    <select id="samLesson" style="width:100%;padding:12px;margin:10px 0;border-radius:8px;">
+      <option value="">Choose a lesson</option>
+    </select>
+
+    <div id="samVideoInfo" style="background:white;padding:20px;border-radius:12px;margin-top:15px;text-align:center;">
+      <h3>Welcome to your classroom!</h3>
+      <p>Select a teacher, subject and lesson to begin learning.</p>
+      <p id="samTeacherType">Teacher: Not selected</p>
+    </div>
+
+    <div style="margin-top:15px;">
+      <label for="samVideoURL"><b>Lesson video URL:</b></label>
+      <input id="samVideoURL" type="url" placeholder="Paste an approved YouTube video link here" style="box-sizing:border-box;width:100%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:8px;">
+      <button onclick="samPlayVideo()" style="width:100%;padding:13px;background:#5725a8;color:white;border:0;border-radius:10px;cursor:pointer;">▶ Play Lesson Video</button>
+    </div>
+
+    <div id="samVideoPlayer" style="margin-top:20px;display:none;">
+      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;">
+        <iframe id="samVideoFrame" src="" title="S.A.M Kids lesson video" allowfullscreen style="position:absolute;width:100%;height:100%;border:0;left:0;top:0;"></iframe>
+      </div>
+    </div>
+    <p style="font-size:13px;color:#666;text-align:center;">Choose age-appropriate educational videos. Original S.A.M Kids lessons will be added as we create them.</p>
+  </div>
+</section>
+
+<script>
+const samLessons = {
+  Maths: ["Numbers and Counting","Addition and Subtraction","Multiplication","Fractions","Introduction to Algebra"],
+  Science: ["The Human Body","Plants and Photosynthesis","States of Matter","Energy","The Solar System"],
+  English: ["Alphabet and Sounds","Grammar","Vocabulary","Reading Comprehension","Creative Writing"],
+  Animals: ["Domestic Animals","Wild Animals","Animal Habitats","Animal Life Cycles"],
+  Space: ["The Sun and Planets","Stars and Galaxies","The Moon","Space Exploration"],
+  Nature: ["Our Environment","Weather and Climate","Water Cycle","Conservation"]
+};
+
+let samCurrentTeacher = "";
+
+function samChooseTeacher(type) {
+  samCurrentTeacher = type;
+  document.getElementById("samTeacherType").textContent =
+    "Teacher selected: " + (type === "human" ? "Real Human Teacher" : "Animated Teacher");
+}
+
+function samLoadLessons() {
+  const subject = document.getElementById("samSubject").value;
+  const lesson = document.getElementById("samLesson");
+  lesson.innerHTML = '<option value="">Choose a lesson</option>';
+  samLessons[subject].forEach(item => {
+    const option = document.createElement("option");
+    option.value = item;
+    option.textContent = item;
+    lesson.appendChild(option);
+  });
+}
+
+function samPlayVideo() {
+  const url = document.getElementById("samVideoURL").value.trim();
+  const lesson = document.getElementById("samLesson").value;
+  if (!samCurrentTeacher) {
+    alert("Please choose a teacher first.");
+    return;
+  }
+  if (!lesson) {
+    alert("Please choose a lesson.");
+    return;
+  }
+  let videoId = "";
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname === "youtu.be") {
+      videoId = parsed.pathname.slice(1);
+    } else if (parsed.hostname.endsWith("youtube.com")) {
+      videoId = parsed.searchParams.get("v") || "";
+      if (!videoId && parsed.pathname.startsWith("/embed/")) {
+        videoId = parsed.pathname.split("/")[2];
+      }
+    }
+  } catch(e) {}
+  if (!/^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+    alert("Please enter a valid YouTube video link.");
+    return;
+  }
+  document.getElementById("samVideoInfo").querySelector("h3").textContent = lesson;
+  document.getElementById("samVideoInfo").querySelector("p").textContent =
+    "Now learning with your " + (samCurrentTeacher === "human" ? "human teacher." : "animated teacher.");
+  document.getElementById("samVideoFrame").src =
+    "https://www.youtube-nocookie.com/embed/" + videoId;
+  document.getElementById("samVideoPlayer").style.display = "block";
+}
+
+samLoadLessons();
+</script>
+
 </body>
 </html>
