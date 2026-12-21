@@ -1,64 +1,522 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>S.A.M Kids - Learn Anything!</title>
+<meta name="description" content="S.A.M Kids - Explore, Discover and Learn Anything! Interactive learning for all ages.">
+<title>S.A.M Kids | Explore. Discover. Learn Anything!</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f0f7ff;color:#24334d}
-header{background:#635bdb;color:white;padding:25px;text-align:center}
-header h1{font-size:36px;margin:5px}
-header p{margin:8px}
-main{max-width:850px;margin:35px auto;padding:20px;text-align:center}
-.search{display:flex;gap:8px;margin:25px auto;max-width:650px}
-input{flex:1;min-width:0;padding:17px;border:2px solid #c9d5f0;border-radius:12px;font-size:16px}
-button{background:#635bdb;color:white;border:0;border-radius:12px;padding:15px 20px;font-size:16px;cursor:pointer}
-button:hover{background:#443bb2}
-.topics{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:25px}
-.topic{background:white;padding:18px;border-radius:15px;box-shadow:0 3px 12px #dce5f3;cursor:pointer;font-size:17px}
-#answer{background:white;text-align:left;padding:25px;border-radius:15px;margin-top:25px;line-height:1.7;white-space:pre-wrap}
-footer{text-align:center;padding:25px;color:#667}
+:root {
+  --purple: #7138d4;
+  --dark: #26134d;
+  --pink: #ff70b5;
+  --blue: #4c9cff;
+  --yellow: #ffd45c;
+  --green: #43c99a;
+  --bg: #f7f5ff;
+  --white: #ffffff;
+  --muted: #746d85;
+  --shadow: 0 8px 28px rgba(54,30,100,.09);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+}
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+header {
+  background: white;
+  padding: 15px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 3px 15px rgba(0,0,0,.05);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  color: var(--purple);
+}
+.logo span { color: var(--pink); }
+nav { display: flex; gap: 7px; flex-wrap: wrap; }
+nav button {
+  border: 0;
+  background: transparent;
+  color: var(--dark);
+  padding: 10px 13px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+nav button:hover, nav button.active {
+  background: #eee5ff;
+  color: var(--purple);
+}
+main { max-width: 1200px; margin: auto; padding: 25px 5%; }
+.page { display: none; }
+.page.active { display: block; }
+.hero {
+  background: linear-gradient(120deg,#7138d4,#a75eea,#ff80bd);
+  color: white;
+  padding: 45px 35px;
+  border-radius: 25px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: center;
+  gap: 20px;
+  box-shadow: var(--shadow);
+}
+.hero h1 { font-size: clamp(30px,5vw,48px); margin: 0 0 12px; }
+.hero p { font-size: 17px; line-height: 1.6; }
+.hero-art { font-size: 100px; text-align: center; }
+.primary, .secondary {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-weight: bold;
+}
+.primary { background: var(--yellow); color: #382400; }
+.secondary { background: var(--purple); color: white; }
+.section-title { margin: 35px 0 15px; font-size: 25px; }
+.muted { color: var(--muted); }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 17px;
+}
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.subject {
+  text-align: center;
+  border: 2px solid transparent;
+  transition: .2s;
+}
+.subject:hover { transform: translateY(-4px); border-color: #d7c1ff; }
+.subject .emoji { font-size: 48px; }
+.subject h3 { margin: 10px 0 5px; }
+.subject p { color: var(--muted); font-size: 14px; }
+.age-box {
+  background: white;
+  padding: 22px;
+  margin-top: 20px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+select, input {
+  padding: 12px;
+  border: 1px solid #ddd4ef;
+  border-radius: 10px;
+  background: white;
+  width: 100%;
+  margin: 8px 0;
+}
+.lesson-card { margin: 14px 0; }
+.lesson-card h3 { color: var(--purple); }
+.lesson-text { line-height: 1.8; }
+.action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 15px; }
+.quiz-option {
+  display: block;
+  background: #f4efff;
+  padding: 13px;
+  border-radius: 10px;
+  margin: 10px 0;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.quiz-option:hover { border-color: var(--purple); }
+.quiz-option input { width: auto; margin-right: 8px; }
+.result { margin-top: 15px; font-weight: bold; }
+.chat {
+  background: white;
+  padding: 20px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.chat-output {
+  min-height: 150px;
+  max-height: 350px;
+  overflow-y: auto;
+  background: #f8f5ff;
+  border-radius: 12px;
+  padding: 15px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+.chat-line { margin: 10px 0; }
+.chat-line strong { color: var(--purple); }
+.game-box {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.game-choices button {
+  margin: 7px;
+  min-width: 90px;
+  font-size: 22px;
+  background: #eee5ff;
+  color: var(--dark);
+}
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: var(--muted);
+  margin-top: 35px;
+}
+footer strong { color: var(--purple); }
+.small { font-size: 13px; color: var(--muted); }
+@media(max-width:700px) {
+  header { align-items: flex-start; flex-direction: column; }
+  nav { width: 100%; }
+  nav button { padding: 8px; font-size: 13px; }
+  .hero { grid-template-columns: 1fr; padding: 30px 22px; }
+  .hero-art { font-size: 70px; }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>🌈 S.A.M Kids</h1>
-<p>Explore. Discover. Learn Anything!</p>
+  <div class="logo">🌈 S.A.M <span>Kids</span></div>
+  <nav>
+    <button class="active" onclick="showPage('home',this)">Home</button>
+    <button onclick="showPage('subjects',this)">Subjects</button>
+    <button onclick="showPage('lessons',this)">Lessons</button>
+    <button onclick="showPage('quiz',this)">Quizzes</button>
+    <button onclick="showPage('games',this)">Games</button>
+    <button onclick="showPage('teacher',this)">AI Teacher</button>
+  </nav>
 </header>
+
 <main>
-<h2>What would you like to learn today? 🚀</h2>
-<p>Ask a question and start your learning adventure!</p>
-<div class="search">
-<input id="question" placeholder="Ask me anything...">
-<button onclick="learn()">Search 🔍</button>
-</div>
-<h3>Choose a learning adventure</h3>
-<div class="topics">
-<div class="topic" onclick="ask('Teach me about animals')">🦁 Animals</div>
-<div class="topic" onclick="ask('Teach me mathematics')">🔢 Maths</div>
-<div class="topic" onclick="ask('Teach me about space')">🚀 Space</div>
-<div class="topic" onclick="ask('Teach me science')">🔬 Science</div>
-<div class="topic" onclick="ask('Teach me about the alphabet')">🔤 Alphabet</div>
-<div class="topic" onclick="ask('Teach me about nature')">🌳 Nature</div>
-</div>
-<div id="answer">
-<h3>👋 Hello, Young Explorer!</h3>
-Your learning adventure starts here. Choose a topic or type a question above!
-</div>
+
+<!-- HOME -->
+<section id="home" class="page active">
+  <div class="hero">
+    <div>
+      <h1>Welcome to S.A.M Kids! 🌈</h1>
+      <p>Explore. Discover. Learn Anything!</p>
+      <p>A world of knowledge, creativity and fun. Learn something new every day, at every age.</p>
+      <button class="primary" onclick="showPage('subjects')">Start Learning →</button>
+    </div>
+    <div class="hero-art">🚀📚🧠</div>
+  </div>
+
+  <div class="age-box">
+    <h2>Choose your learning level</h2>
+    <p class="muted">Everyone deserves an opportunity to learn.</p>
+    <select id="ageLevel" onchange="changeAge()">
+      <option value="early">Early Learners (2–5 years)</option>
+      <option value="young" selected>Young Learners (6–9 years)</option>
+      <option value="growing">Growing Learners (10–13 years)</option>
+      <option value="teen">Teenagers (14–17 years)</option>
+      <option value="adult">Adults (18+ years)</option>
+    </select>
+    <p id="ageMessage">Let's explore, discover and learn!</p>
+  </div>
+
+  <h2 class="section-title">What would you like to explore? ⭐</h2>
+  <div class="grid">
+    <div class="card subject" onclick="openSubject('Maths')"><div class="emoji">🔢</div><h3>Mathematics</h3><p>Numbers, counting and problem solving.</p></div>
+    <div class="card subject" onclick="openSubject('Science')"><div class="emoji">🔬</div><h3>Science</h3><p>Discover how the world works.</p></div>
+    <div class="card subject" onclick="openSubject('Animals')"><div class="emoji">🦁</div><h3>Animals</h3><p>Meet fascinating creatures.</p></div>
+    <div class="card subject" onclick="openSubject('Space')"><div class="emoji">🚀</div><h3>Space</h3><p>Explore planets and stars.</p></div>
+    <div class="card subject" onclick="openSubject('English')"><div class="emoji">📖</div><h3>English</h3><p>Letters, words and reading.</p></div>
+    <div class="card subject" onclick="openSubject('Nature')"><div class="emoji">🌳</div><h3>Nature</h3><p>Discover plants and the environment.</p></div>
+  </div>
+</section>
+
+<!-- SUBJECTS -->
+<section id="subjects" class="page">
+  <h1>📚 Explore Our Subjects</h1>
+  <p class="muted">Choose a subject and discover something amazing.</p>
+  <div class="grid" id="subjectGrid"></div>
+</section>
+
+<!-- LESSONS -->
+<section id="lessons" class="page">
+  <h1>🎓 Learning Centre</h1>
+  <p class="muted">Select a topic to explore its lesson.</p>
+  <div id="lessonArea"></div>
+</section>
+
+<!-- QUIZZES -->
+<section id="quiz" class="page">
+  <h1>🧠 Test Your Knowledge</h1>
+  <p class="muted">Choose an answer and see how much you've learned.</p>
+  <div class="card">
+    <h3 id="question">What is 2 + 2?</h3>
+    <div id="answers"></div>
+    <button class="secondary" onclick="checkAnswer()">Check Answer</button>
+    <button class="primary" onclick="nextQuestion()">Next Question</button>
+    <p class="result" id="quizResult"></p>
+    <p id="quizScore">Score: 0</p>
+  </div>
+</section>
+
+<!-- GAMES -->
+<section id="games" class="page">
+  <h1>🎮 Learning Games</h1>
+  <p class="muted">Learning is more fun when you play!</p>
+  <div class="game-box">
+    <h2>🔤 Guess the Animal</h2>
+    <p id="gameQuestion">Which animal says MEOW?</p>
+    <div class="game-choices" id="gameChoices"></div>
+    <p id="gameResult" class="result"></p>
+    <button class="secondary" onclick="newGame()">New Game</button>
+  </div>
+</section>
+
+<!-- AI TEACHER -->
+<section id="teacher" class="page">
+  <h1>🤖 Meet Your S.A.M AI Teacher</h1>
+  <p class="muted">Ask a learning question and explore a demonstration of your future AI learning assistant.</p>
+  <div class="chat">
+    <div class="chat-output" id="chatOutput">
+      <div class="chat-line"><strong>S.A.M Teacher:</strong> Hello, learner! 👋 Ask me a question about Maths, Science, Animals, Space, English or Nature.</div>
+    </div>
+    <input id="chatInput" type="text" placeholder="Ask your teacher a question..." onkeydown="if(event.key==='Enter')askTeacher()">
+    <button class="secondary" onclick="askTeacher()">Ask Question →</button>
+    <p class="small">Demo version: answers use built-in educational examples. A live AI tutor will require a secure AI service connection.</p>
+  </div>
+</section>
+
 </main>
-<footer>© 2026 S.A.M Kids | Making Learning Fun! 💜</footer>
+
+<footer>
+  <strong>🌈 S.A.M Kids Learning Platform</strong>
+  <p>Explore. Discover. Learn Anything!</p>
+  <p>Knowledge is for everyone, everywhere.</p>
+  <p class="small">© 2026 S.A.M Kids. All rights reserved.</p>
+</footer>
+
 <script>
-function ask(q){
-document.getElementById('question').value=q;
-learn();
+const subjects = [
+  {name:"Maths",emoji:"🔢",description:"Numbers, counting, addition and problem solving.",lesson:"Mathematics helps us understand numbers. For example, 2 + 3 = 5. Try counting five objects around you!"},
+  {name:"Science",emoji:"🔬",description:"Discover nature, energy, matter and the human body.",lesson:"Science helps us understand the world. Water can exist as a solid (ice), liquid (water) or gas (water vapour)."},
+  {name:"Animals",emoji:"🦁",description:"Explore animal habitats, diets and characteristics.",lesson:"Animals live in different habitats. Lions live in grasslands, fish live in water and camels are adapted to dry deserts."},
+  {name:"Space",emoji:"🚀",description:"Discover planets, stars, the Moon and the universe.",lesson:"Our solar system has eight recognised planets. Earth is the planet where we live. It travels around the Sun."},
+  {name:"English",emoji:"📖",description:"Learn letters, words, grammar and communication.",lesson:"The English alphabet has 26 letters. Words are made from letters. For example, C-A-T spells CAT!"},
+  {name:"Nature",emoji:"🌳",description:"Discover plants, trees, weather and our environment.",lesson:"Plants need sunlight, water, air and nutrients to grow. Trees provide shade and help support life on Earth."}
+];
+
+const lessons = [
+  {subject:"Maths",title:"Understanding Addition",content:"Addition means putting numbers together. If you have 2 apples and receive 3 more apples, you now have 5 apples. Therefore, 2 + 3 = 5."},
+  {subject:"Science",title:"The Three States of Water",content:"Water can be a solid, liquid or gas. Ice is solid water. Water in a glass is liquid. Water vapour is a gas."},
+  {subject:"Animals",title:"Where Animals Live",content:"Different animals live in different habitats. Fish live in water, camels are adapted to deserts and monkeys can live in forests."},
+  {subject:"Space",title:"Our Solar System",content:"Our solar system has eight planets that orbit the Sun. Earth is our home planet. The Sun is a star."},
+  {subject:"English",title:"The Alphabet",content:"The English alphabet has 26 letters. There are vowels and consonants. The vowels are A, E, I, O and U."},
+  {subject:"Nature",title:"How Plants Grow",content:"Plants need sunlight, water, air and nutrients. Their roots absorb water and their leaves help them make food using sunlight."}
+];
+
+function showPage(id,button) {
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  if(button) button.classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-function learn(){
-const q=document.getElementById('question').value.trim();
-if(!q){alert('Please type a question first!');return;}
-document.getElementById('answer').innerHTML=
-'<h3>🌟 Great Question!</h3><p>You asked: '+q.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</p><p>Our AI learning engine will be connected here next. Keep exploring!</p>';
+
+function openSubject(name) {
+  showPage("lessons");
+  const found = lessons.find(l=>l.subject===name);
+  displayLesson(found);
 }
+
+function buildSubjects() {
+  document.getElementById("subjectGrid").innerHTML = subjects.map(s=>`
+    <div class="card subject" onclick="openSubject('${s.name}')">
+      <div class="emoji">${s.emoji}</div>
+      <h3>${s.name}</h3>
+      <p>${s.description}</p>
+      <button class="secondary">Explore Subject</button>
+    </div>
+  `).join("");
+}
+
+function displayLesson(lesson) {
+  if(!lesson) return;
+  document.getElementById("lessonArea").innerHTML = `
+    <div class="card lesson-card">
+      <p class="muted">${lesson.subject}</p>
+      <h2>${lesson.title}</h2>
+      <p class="lesson-text">${lesson.content}</p>
+      <div class="action-row">
+        <button class="secondary" onclick="speakLesson()">🔊 Read Lesson Aloud</button>
+        <button class="primary" onclick="stopSpeech()">Stop Voice</button>
+        <button class="secondary" onclick="showPage('quiz')">Take a Quiz</button>
+      </div>
+    </div>
+  `;
+  window.currentLesson=lesson;
+}
+
+function buildLessons() {
+  document.getElementById("lessonArea").innerHTML = lessons.map((l,i)=>`
+    <div class="card lesson-card">
+      <h3>${subjects[i].emoji} ${l.subject}: ${l.title}</h3>
+      <p>${l.content}</p>
+      <button class="secondary" onclick="displayLesson(lessons[${i}])">Open Lesson</button>
+    </div>
+  `).join("");
+}
+
+function speakLesson() {
+  if(!window.currentLesson) return;
+  if(!("speechSynthesis" in window)) {
+    alert("Voice reading is not supported by this browser.");
+    return;
+  }
+  speechSynthesis.cancel();
+  const speech = new SpeechSynthesisUtterance(window.currentLesson.title+". "+window.currentLesson.content);
+  speech.lang="en-GB";
+  speech.rate=0.9;
+  speechSynthesis.speak(speech);
+}
+
+function stopSpeech() {
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+}
+
+const questions = [
+  {q:"What is 2 + 2?",a:["3","4","5"],correct:"4"},
+  {q:"Which planet do we live on?",a:["Mars","Earth","Jupiter"],correct:"Earth"},
+  {q:"Which animal says MEOW?",a:["Dog","Cow","Cat"],correct:"Cat"},
+  {q:"How many letters are in the English alphabet?",a:["20","26","30"],correct:"26"},
+  {q:"What do plants need to grow?",a:["Sunlight and water","Plastic","Smoke"],correct:"Sunlight and water"},
+  {q:"What is the Sun?",a:["A planet","A star","A moon"],correct:"A star"}
+];
+
+let questionIndex=0;
+let score=0;
+let answered=false;
+
+function loadQuestion() {
+  const q=questions[questionIndex];
+  document.getElementById("question").textContent=q.q;
+  document.getElementById("answers").innerHTML=q.a.map(a=>`
+    <label class="quiz-option"><input type="radio" name="answer" value="${a}">${a}</label>
+  `).join("");
+  document.getElementById("quizResult").textContent="";
+  answered=false;
+  document.getElementById("quizScore").textContent="Score: "+score;
+}
+
+function checkAnswer() {
+  if(answered) return;
+  const selected=document.querySelector('input[name="answer"]:checked');
+  if(!selected) {
+    document.getElementById("quizResult").textContent="Please choose an answer first.";
+    return;
+  }
+  answered=true;
+  if(selected.value===questions[questionIndex].correct) {
+    score++;
+    document.getElementById("quizResult").textContent="🎉 Excellent! That is correct!";
+  } else {
+    document.getElementById("quizResult").textContent="Good try! The correct answer is "+questions[questionIndex].correct+".";
+  }
+  document.getElementById("quizScore").textContent="Score: "+score;
+}
+
+function nextQuestion() {
+  questionIndex=(questionIndex+1)%questions.length;
+  if(questionIndex===0) score=0;
+  loadQuestion();
+}
+
+const games=[
+  {q:"Which animal says MEOW?",a:["🐱 Cat","🐶 Dog","🐮 Cow"],correct:"🐱 Cat"},
+  {q:"Which animal has a long trunk?",a:["🦒 Giraffe","🐘 Elephant","🦁 Lion"],correct:"🐘 Elephant"},
+  {q:"Which animal can fly?",a:["🐟 Fish","🐦 Bird","🐄 Cow"],correct:"🐦 Bird"},
+  {q:"Which animal gives us milk?",a:["🐄 Cow","🐍 Snake","🦁 Lion"],correct:"🐄 Cow"}
+];
+let gameIndex=0;
+
+function newGame() {
+  gameIndex=Math.floor(Math.random()*games.length);
+  const g=games[gameIndex];
+  document.getElementById("gameQuestion").textContent=g.q;
+  document.getElementById("gameChoices").innerHTML=g.a.map(a=>`
+    <button class="primary" onclick="checkGame('${a}')">${a}</button>
+  `).join("");
+  document.getElementById("gameResult").textContent="";
+}
+
+function checkGame(answer) {
+  const correct=games[gameIndex].correct;
+  document.getElementById("gameResult").textContent=
+    answer===correct?"🎉 Fantastic! You got it right!":"😊 Good try! The answer is "+correct+".";
+}
+
+function changeAge() {
+  const level=document.getElementById("ageLevel").value;
+  const messages={
+    early:"Let's learn with pictures, sounds and simple activities! 🎨",
+    young:"Let's explore numbers, words, science and fun facts! 🚀",
+    growing:"Let's develop our knowledge and solve new challenges! 🧠",
+    teen:"Let's explore deeper ideas, technology and creativity! 💡",
+    adult:"Keep learning, building skills and discovering new opportunities! 🌍"
+  };
+  document.getElementById("ageMessage").textContent=messages[level];
+}
+
+function askTeacher() {
+  const input=document.getElementById("chatInput");
+  const question=input.value.trim();
+  if(!question) return;
+  const output=document.getElementById("chatOutput");
+  const lower=question.toLowerCase();
+  let answer="That's an interesting question! Keep exploring. Try asking me about Maths, Science, Animals, Space, English or Nature.";
+
+  if(lower.includes("hello")||lower.includes("hi")) {
+    answer="Hello, brilliant learner! 👋 What would you like to discover today?";
+  } else if(lower.includes("math")||lower.includes("add")||lower.includes("plus")) {
+    answer="Maths helps us work with numbers. For example, 5 + 3 = 8. Addition means putting amounts together. Try another sum!";
+  } else if(lower.includes("space")||lower.includes("planet")) {
+    answer="Space is enormous! Our solar system has eight planets. Earth is our home, and it orbits the Sun.";
+  } else if(lower.includes("animal")||lower.includes("lion")) {
+    answer="Animals are amazing! Lions are mammals, fish breathe using gills, and birds have feathers.";
+  } else if(lower.includes("plant")||lower.includes("nature")) {
+    answer="Plants use sunlight, water and carbon dioxide to make their food through a process called photosynthesis.";
+  } else if(lower.includes("science")||lower.includes("water")) {
+    answer="Science helps explain the world. Water can be solid ice, liquid water or gaseous water vapour.";
+  } else if(lower.includes("english")||lower.includes("alphabet")||lower.includes("letter")) {
+    answer="The English alphabet has 26 letters. The five main vowels are A, E, I, O and U.";
+  } else if(lower.includes("kenya")) {
+    answer="Kenya is a country in East Africa. Its capital city is Nairobi. Kenya is famous for its wildlife and beautiful landscapes.";
+  }
+
+  output.innerHTML+=`<div class="chat-line"><strong>You:</strong> ${escapeHTML(question)}</div>
+  <div class="chat-line"><strong>S.A.M Teacher:</strong> ${answer}</div>`;
+  output.scrollTop=output.scrollHeight;
+  input.value="";
+}
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+buildSubjects();
+buildLessons();
+loadQuestion();
+newGame();
 </script>
 </body>
 </html>
